@@ -1,0 +1,78 @@
+# Component Interface Contract: Projects Component
+
+## Projects Component
+
+### Purpose
+Display a responsive grid of project cards with hover effects, showing only images without titles or descriptions.
+
+### Props Interface
+```typescript
+interface ProjectsProps {
+  /**
+   * Array of project card data
+   * @minItems 3
+   * @maxItems 6
+   */
+  projects?: Array<{
+    /** Path to the project image in public/images */
+    imageSrc: string;
+    /** Alt text for accessibility */
+    altText: string;
+    /** Optional URL for demo functionality */
+    demoUrl?: string;
+  }>;
+  /** Number of columns for different screen sizes */
+  columns?: {
+    sm?: number; // Small screens
+    md?: number; // Medium screens
+    lg?: number; // Large screens
+  };
+  /** Gap between project cards */
+  gap?: string;
+  /** Additional CSS classes */
+  className?: string;
+}
+```
+
+### Events
+- `onDemoClick`: Triggered when demo icon is clicked (UI interaction only in initial implementation)
+
+### Dependencies
+- react-icons for play/demo icons
+- Tailwind CSS for styling
+- Next.js Image component (recommended for optimization)
+
+### Styling Requirements
+- Responsive grid layout (1-3 columns)
+- Rounded corners (border-radius)
+- Subtle shadow (box-shadow)
+- Hover effects (dark overlay, icon visibility)
+- Smooth animations (transitions)
+
+## ProjectCard Component
+
+### Purpose
+Individual project card displaying image with hover effects.
+
+### Props Interface
+```typescript
+interface ProjectCardProps {
+  /** Path to the project image in public/images */
+  imageSrc: string;
+  /** Alt text for accessibility */
+  altText: string;
+  /** Optional URL for demo functionality */
+  demoUrl?: string;
+  /** Callback for demo icon click */
+  onDemoClick?: () => void;
+  /** Additional CSS classes */
+  className?: string;
+}
+```
+
+### Expected Behaviors
+- Display image with rounded corners and shadow
+- Show dark overlay on hover
+- Display centered demo/play icon on hover
+- Smooth fade/scale animations
+- Clickable demo icon (UI only)

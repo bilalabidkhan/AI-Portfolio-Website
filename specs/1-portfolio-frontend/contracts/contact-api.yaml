@@ -1,0 +1,67 @@
+# Contact Form API Contract
+
+**Feature**: 1-portfolio-frontend
+**Date**: 2026-01-05
+
+## Overview
+
+This contract defines the interface for the contact form submission functionality. Since this is a static site without backend, this represents the client-side interface that could connect to a third-party service.
+
+## Contact Form Submission
+
+### Endpoint: POST /api/contact
+
+#### Request
+**Content-Type**: `application/json`
+
+**Body**:
+```json
+{
+  "name": "string",
+  "email": "string",
+  "subject": "string",
+  "message": "string"
+}
+```
+
+**Validation**:
+- name: Required, minimum 2 characters
+- email: Required, valid email format
+- subject: Required, minimum 1 character, maximum 100 characters
+- message: Required, minimum 10 characters, maximum 1000 characters
+
+#### Response
+
+**Success (200 OK)**:
+```json
+{
+  "success": true,
+  "message": "string"
+}
+```
+
+**Error (400 Bad Request)**:
+```json
+{
+  "success": false,
+  "errors": {
+    "field": ["error_message"]
+  }
+}
+```
+
+**Server Error (500)**:
+```json
+{
+  "success": false,
+  "message": "string"
+}
+```
+
+## Client-Side Validation
+
+Before making the API call, the client should validate:
+
+1. Form fields match the required format
+2. All required fields are filled
+3. Field lengths are within acceptable limits
