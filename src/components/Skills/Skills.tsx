@@ -107,7 +107,9 @@ const Skills: React.FC<SkillsProps> = ({ skillsData }) => {
                     <div
                       key={skillIndex}
                       id={skillId}
-                      ref={(el) => (elementsRef.current[skillId] = el)}
+                      ref={(el) => {
+                        elementsRef.current[skillId] = el; // assign kar do
+                      }}
                       className="group"
                     >
                       <div className="flex items-center justify-between mb-2">

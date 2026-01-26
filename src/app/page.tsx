@@ -23,7 +23,7 @@ const navData = {
 
 const skillsData = [
   {
-    name: "Frontend",
+    name: "Frontend" as const,
     skills: [
       { name: "JavaScript", percentage: 80, icon: "FaCode", category: "frontend" as const },
       { name: "Next JS", percentage: 90, icon: "FaCode", category: "frontend" as const },
@@ -32,7 +32,7 @@ const skillsData = [
     ]
   },
   {
-    name: "Backend",
+    name: "Backend" as const,
     skills: [
       { name: "Node.js", percentage: 85, icon: "FaServer", category: "backend" as const },
       { name: "Python", percentage: 75, icon: "FaServer", category: "backend" as const },
@@ -41,21 +41,21 @@ const skillsData = [
     ]
   },
   {
-    name: "Tools",
+    name: "Tools" as const,
     skills: [
-      { name: "Git Hub", percentage: 90, icon: "FaWrench", category: "tools" as const },
+      { name: "GitHub", percentage: 90, icon: "FaWrench", category: "tools" as const },
       { name: "VS Code", percentage: 80, icon: "FaWrench", category: "tools" as const },
       { name: "Docker", percentage: 65, icon: "FaWrench", category: "tools" as const },
       { name: "Vercel", percentage: 75, icon: "FaWrench", category: "tools" as const }
     ]
   },
   {
-    name: "AI Developer Skills",
+    name: "AI Developer Skills" as const,
     skills: [
       { name: "Claude CLI", percentage: 75, icon: "FaRobot", category: "ai" as const },
       { name: "Qwen CLI", percentage: 70, icon: "FaRobot", category: "ai" as const },
-      { name: "Gemeni", percentage: 65, icon: "FaRobot", category: "ai" as const },
-      { name: "Agenic AI", percentage: 60, icon: "FaRobot", category: "ai" as const }
+      { name: "Gemini", percentage: 65, icon: "FaRobot", category: "ai" as const },
+      { name: "Agentic AI", percentage: 60, icon: "FaRobot", category: "ai" as const }
     ]
   }
 ];
@@ -76,11 +76,11 @@ const footerData = {
     ]
   },
   rightSection: [
-    { platform: "github", url: "https://github.com/username", icon: "FaGithub" },
-    { platform: "linkedin", url: "https://linkedin.com/in/username", icon: "FaLinkedin" },
-    { platform: "facebook", url: "https://facebook.com/username", icon: "FaFacebook" },
-    { platform: "instagram", url: "https://instagram.com/username", icon: "FaInstagram" },
-    { platform: "gmail", url: "mailto:username@example.com", icon: "FaEnvelope" }
+    { platform: "github" as const, url: "https://github.com/username", icon: "FaGithub" },
+    { platform: "linkedin" as const, url: "https://linkedin.com/in/username", icon: "FaLinkedin" },
+    { platform: "facebook" as const, url: "https://facebook.com/username", icon: "FaFacebook" },
+    { platform: "instagram" as const, url: "https://instagram.com/username", icon: "FaInstagram" },
+    { platform: "gmail" as const, url: "mailto:username@example.com", icon: "FaEnvelope" }
   ],
   copyrightText: "© 2026 Muhammad Bilal Khan. All rights reserved."
 };
@@ -95,14 +95,14 @@ const heroData = {
       text: "Contact Me",
       link: "#contact",
       icon: "FaEnvelope",
-      variant: "primary"
+      variant: "primary" as const
     },
     {
       text: "Download Resume",
       link: "/resume.pdf",
       icon: "FaDownload",
-      variant: "secondary"
-    }
+      variant: "secondary" as const
+    } 
   ]
 };
 
